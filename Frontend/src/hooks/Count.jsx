@@ -1,9 +1,16 @@
 
 import { useState } from 'react'
+import { useEffect } from 'react' 
+
 
 const Count = () => {
   const [count, setCount] = useState(0)
   const [isVisible, setIsVisible] = useState(true)
+
+  useEffect(()=>{ //mainly to fetch the data
+    console.log("From UseEffect");
+  },[])
+
 
   return (
     <div>
