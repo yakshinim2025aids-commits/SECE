@@ -1,30 +1,48 @@
 
-import { useState } from 'react'
-import { useEffect } from 'react' 
-
+import { useState, useEffect } from 'react'
 
 const Count = () => {
   const [count, setCount] = useState(0)
   const [isVisible, setIsVisible] = useState(true)
 
-  useEffect(()=>{ //mainly to fetch the data
-    console.log("From UseEffect");
-  },[])
+  useEffect(() => {
+    console.log("From UseEffect")
+  }, [])
 
+  const buttonStyle = {
+    padding: '10px 20px',
+    margin: '10px',
+    backgroundColor: '#000000',
+    color: 'white',
+    border: 'none',
+    borderRadius: '6px',
+    cursor: 'pointer',
+    fontSize: '16px'
+  }
 
   return (
-    <div>
+    <div style={{ textAlign: 'center', padding: '30px' }}>
+
       <h2>Count: {count}</h2>
 
-      <button onClick={() => setCount(count + 1)}>
+      <button
+        style={buttonStyle}
+        onClick={() => setCount(prev => prev + 1)}
+      >
         Increase
       </button>
 
-      <button onClick={() => setCount(0)}>
+      <button
+        style={{...buttonStyle, backgroundColor: 'black'}}
+        onClick={() => setCount(0)}
+      >
         Reset
       </button>
 
-      <button onClick={() => setIsVisible(!isVisible)}>
+      <button
+        style={{...buttonStyle, backgroundColor: 'black'}}
+        onClick={() => setIsVisible(prev => !prev)}
+      >
         Toggle
       </button>
 
@@ -36,26 +54,9 @@ const Count = () => {
           earum iure ex cumque aperiam totam.
         </p>
       )}
+
     </div>
   )
 }
 
 export default Count
-
-
-
-//   const [count, setCount] = useState(0)
-
-//   return (
-//     <div>
-//       <h2>Count: {count}</h2>
-//       <Button
-//         type="button"
-//         onClick={() => setCount((currentCount) => currentCount + 1)}
-//       >
-//         Increase
-//       </Button>
-//     </div>
-//   )
-// }
-
