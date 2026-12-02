@@ -10,15 +10,20 @@ const taskSchema=moongose.Schema({
     },
     status:{
         type:String,
-        enum:["pending","completed","progress"],
+        enum:["pending","completed","progress","in-progress"],
         default:"pending"
     },
     priority:{
         type:String,
         enum:["low","medium","high"],
         default:"medium"
-    }
-
+    },
+    
+    user:{
+    type:moongose.Schema.Types.ObjectId,
+    ref:"User",
+    required:true
+   }
 },
 {
     timestamp:true

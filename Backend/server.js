@@ -1,40 +1,46 @@
-
-const express=require('express')
-const connectDB=require('./config/db')
+const express = require('express');
+const connectDB = require('./config/db');
 const helmet=require('helmet')
-const app=express()
-const errorHandler=require('./middleware/errorMiddleware')
-require('dotenv').config()
-const mongoose=require('mongoose')
+const app = express();
+const cors=require('cors')
+const cookieParser=require('cookie-parser')
+const errorHandler=require('./middleware/errorMiddleware');
+
+require('dotenv').config();
 
 app.use(helmet())
-connectDB()
+connectDB();
+app.use(cors({
+    origin: [
+        'http://localhost:5173',
+        'http://127.0.0.1:5173',
+        'http://localhost:5174',
+        'http://127.0.0.1:5174'
+    ],
+    credentials: true
+}))
 
-app.use(express.json())  //accessing data from req it will convert raw data into json format
+app.use(cookieParser())
 
-// Display request details and response headers in VS Code terminal
-app.use((req,res,next)=>{
-    console.log("================================")
-    console.log("Method:",req.method)
-    console.log("URL:",req.url)
-    console.log("Request Body:",req.body)
-    console.log("Response Headers:",res.getHeaders())
-    console.log("================================")
-    next()
-})
+app.use(express.json());//accessing data from req it will convert raw data into json format
 
-app.use('/tasks',require('./routes/taskRoutes'))
+app.use('/auth', require('./routes/authRoutes'));
 
-app.get('/',(req,res)=>{
-    res.send("Get api working")
-})
+app.use('/tasks', require('./routes/taskRoutes'));
 
-app.get('/api',(req,res)=>{
-    res.send("Get api working")
-})
+app.use('/api', require('./routes/uploadroutes'));
 
-app.use(errorHandler)
+app.get('/', (req, res) => {
+    res.send("Get API working");
+});
 
-app.listen(3000,()=>{
-    console.log('server running on 3000')
-})
+app.get('/api', (req, res) => {
+    console.log(res.getHeaders());
+    res.send("Get API working");
+});
+
+app.use(errorHandler);
+
+app.listen(3000, () => {
+    console.log('Server running on port 3000');
+});

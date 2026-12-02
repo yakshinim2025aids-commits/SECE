@@ -7,10 +7,13 @@ const Navbar = () => {
             <div>
                 
                  <Link to='/'>Home</Link>
+                 <Link to='/task'>Task</Link>
                  <Link to='/about'>About</Link>
                  <Link to='/service'>Service</Link>
                  <Link to='/contact'>Home</Link> 
                  <Link to='/products'>Products</Link>
+                 <Link to='/login'>Login</Link>
+                 <Link to='/register'>Register</Link>
          </div>
          </nav>
     </>
