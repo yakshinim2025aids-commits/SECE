@@ -4,6 +4,7 @@ import { Button } from './components/ui/button'
 import Count from './hooks/Count'
 import Register from './hooks/Register'
 import Users from './hooks/Users'
+import AIChat from './pages/AIChat'
 
 import { Route, Routes, useLocation } from 'react-router-dom'
 
@@ -38,6 +39,7 @@ const App = () => {
                 <Route path="/productDetails/:id" Component={ProductDetails}/>
                 <Route path="/login" Component={LoginPage}/>
                 <Route path="/register" Component={RegisterPage}/>
+                <Route path="/ai" Component={AIChat}/>
 
              </Routes>
 

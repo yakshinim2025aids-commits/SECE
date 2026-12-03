@@ -30,6 +30,8 @@ app.use('/tasks', require('./routes/taskRoutes'));
 
 app.use('/api', require('./routes/uploadroutes'));
 
+app.use('/ai', require('./routes/aiRoutes'));
+
 app.get('/', (req, res) => {
     res.send("Get API working");
 });
