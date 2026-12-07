@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Link, useNavigate } from "react-router-dom"
+import { Link, useLocation, useNavigate } from "react-router-dom"
 import API from "@/services/api"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -10,6 +10,7 @@ function LoginPage() {
   const [message, setMessage] = useState("")
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
+  const location = useLocation()
 
   const handleChange = (event) => {
     setFormData({ ...formData, [event.target.name]: event.target.value })
@@ -25,7 +26,7 @@ function LoginPage() {
         withCredentials: true,
       })
       setMessage(response.data.msg || "Login successful")
-      navigate("/task", { replace: true })
+      navigate(location.state?.from || "/task", { replace: true })
     } catch (error) {
       setMessage(error.response?.data?.msg || "Login failed. Please try again.")
     } finally {
