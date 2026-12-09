@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-    baseURL: `${window.location.protocol}//${window.location.hostname}:3000`,
+    baseURL:'https://sece-2oaj.onrender.com',
     withCredentials: true,
 })
 export default API

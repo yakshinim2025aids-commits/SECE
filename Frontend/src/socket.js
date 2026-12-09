@@ -1,6 +1,7 @@
 import { io } from "socket.io-client";
+import API from "./services/api";
 
-const socket = io(`${window.location.protocol}//${window.location.hostname}:3000`, {
+const socket = io(API.defaults.baseURL, {
     autoConnect: false,
     withCredentials: true,
 
