@@ -1,23 +1,30 @@
-name: CI Workflow
+name: CI Pipeline
 
+# 1. When to run the workflow
 on:
   push:
-    branches: [ "main" ]
+    branches: ['main']
   pull_request:
-    branches: [ "main" ]
+    branches: ['main']
+  workflow_dispatch: # Allows manual runs from the GitHub Actions tab
 
+# 2. What tasks to execute
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest # Virtual machine OS
 
     steps:
-      - name: Check out repository code
+      # Download your repository code onto the runner
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Run a shell command
-        run: echo "Hello! The workflow is running."
-
-      - name: Run multi-line scripts
-        run: |
-          echo "Checking system info..."
-          uname -a
+      # Set up the runtime environment (e.g., Node.js)
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+           node-version: '20'
+           # Run terminal commands
+      - name: check node version
+        run: node --version
+        name: check npm version
+        run: npm --version
